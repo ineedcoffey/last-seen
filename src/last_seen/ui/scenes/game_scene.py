@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING
 import pygame
 
 from last_seen.core.game import Action, GameState, Status
-from last_seen.core.search import DISPLAY_NAMES
 from last_seen.ui.board import draw_board
-from last_seen.ui.text import draw_text
+from last_seen.ui.overlays import draw_debug
+from last_seen.ui.panel import draw_panel
 
 if TYPE_CHECKING:
     from last_seen.ui.app import App
@@ -69,13 +69,8 @@ class GameScene:
     def draw(self, surface: pygame.Surface) -> None:
         surface.fill(self.app.cfg.COLORS["background"])
         draw_board(surface, self.state, self.app.sprites, debug=self.debug)
-        self.draw_panel(surface)
-
-    def draw_panel(self, surface: pygame.Surface) -> None:
-        """A minimal panel; the full info panel arrives in Task 13."""
-        colors = self.app.cfg.COLORS
-        x = self.app.board_size[0] + 16
-        draw_text(surface, "LAST SEEN", (x, 16), 40, colors["panel_accent"])
-        draw_text(surface, f"Turn {self.state.turn}", (x, 60), 28, colors["panel_text"])
-        algo = DISPLAY_NAMES[self.state.chase_algorithm]
-        draw_text(surface, f"Chase: {algo}", (x, 90), 28, colors["panel_text"])
+        if self.debug:
+            draw_debug(surface, self.state)
+        w, h = self.app.board_size
+        panel = pygame.Rect(w, 0, surface.get_width() - w, h)
+        draw_panel(surface, panel, self.state, debug=self.debug, elapsed_s=self.elapsed)

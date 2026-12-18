@@ -399,3 +399,11 @@ def test_set_chase_algorithm_switches_chase_search():
     state.set_chase_algorithm("greedy")
     state.step(Action.WAIT)
     assert guard(state, "g1").last_search.algorithm == "greedy"
+
+
+def test_event_log_keeps_history_across_turns():
+    state = GameState(level_from(CHASE_MAP))
+    state.step(Action.WAIT)
+    state.step(Action.WAIT)
+    assert "t1: g1 spotted the player" in state.log
+    assert state.log[-1] == "t2: caught by g1"

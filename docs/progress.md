@@ -16,6 +16,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 10: complete — main 40x25 map (7 offices + vault with 2 doors, 5 guards, 4 cameras, 8 hiding spots); solver: 118 turns (2 waits) vs shortest route 50 (ratio 2.36); naive route unsafe.
 - Task 11: code complete — `SpriteBank` (scaled, rotated copies cached, missing sprite → None → shapes). Sprite files pending (see Decisions).
 - Task 12: complete — `App` (scene stack, `frame()` for headless tests), menu, game scene, board drawing with fog, cones, sensing glows, wall-edge cameras, win/lose box.
+- Task 13: complete — debug overlays (expansion order gradient, belief with added/removed marks, guard paths and targets), info panel with event log, guard table, belief counts and legend.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.

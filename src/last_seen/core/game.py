@@ -74,7 +74,8 @@ class GameState:
         self.knowledge = Knowledge()
         self.alarm_active = False
         self.alarm_responders: list[str] = []
-        self.events: list[str] = []
+        self.events: list[str] = []  # this turn's events
+        self.log: list[str] = []  # every event so far, prefixed with its turn ("t12: ...")
         self.chase_algorithm = cfg.CHASE_ALGORITHM
         self.guard_steps_this_turn: set[Pos] = set()
         self._views: dict[str, frozenset[Pos]] = {}
@@ -83,6 +84,7 @@ class GameState:
         self._moved_since_seen = False
         self._player_view_cache: tuple[Pos, frozenset[Pos]] | None = None
         self._perceive()  # turn 0, so the first frame is correct
+        self._log_events()
 
     # ----------------------------------------------------------------- public API
 
@@ -99,6 +101,12 @@ class GameState:
         """Run one full turn. Returns False (and changes nothing) for an illegal action."""
         if not self.legal(action):
             return False
+        self._run_turn(action)
+        self._log_events()
+        return True
+
+    def _run_turn(self, action: Action) -> None:
+        """The turn phases in the exact order of section 3.3."""
         self.turn += 1
         self.events.clear()
         self.guard_steps_this_turn.clear()
@@ -106,19 +114,18 @@ class GameState:
             self.knowledge.belief.begin_turn()
         self._move_player(action)
         if self._check_win():
-            return True
+            return
         if self.knowledge.belief is not None:
             self.knowledge.belief.predict(self.grid)  # the player may have moved one tile
         self._perceive()
         self._resolve_hiding()
         if self._guard_phase():
-            return True
+            return
         self._camera_phase()
         self._perceive()
         if self._check_capture():
-            return True
+            return
         self._end_turn()
-        return True
 
     def set_chase_algorithm(self, name: str) -> None:
         """Choose the CHASE path algorithm: "astar" or "greedy"."""
@@ -402,6 +409,9 @@ class GameState:
         self.events.append(f"caught by {g.id}")
 
     # ----------------------------------------------------------------- helpers
+
+    def _log_events(self) -> None:
+        self.log.extend(f"t{self.turn}: {event}" for event in self.events)
 
     def _target_of(self, action: Action) -> Pos:
         dx, dy = action.delta
