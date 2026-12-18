@@ -1,0 +1,14 @@
+; A tiny level used by the map loader tests.
+[grid]
+#########
+#P.....E#
+#.##.##.#
+#..H..$.#
+#########
+
+[guards]
+; id = waypoints
+g1 = 1,3 5,3
+
+[cameras]
+c1 = wall:4,0 facing:S sweep:-30..30 step:15
