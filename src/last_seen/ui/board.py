@@ -6,6 +6,7 @@ Reads GameState only. Section 3.13 (fog), 3.11 (sensing) and section 8 (visuals)
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 
 import pygame
 
@@ -42,9 +43,18 @@ def board_rect(state: GameState) -> pygame.Rect:
 
 
 def draw_board(
-    surface: pygame.Surface, state: GameState, sprites: SpriteBank, *, debug: bool
+    surface: pygame.Surface,
+    state: GameState,
+    sprites: SpriteBank,
+    *,
+    debug: bool,
+    under_actors: Callable[[pygame.Surface], None] | None = None,
 ) -> None:
-    """Draw the whole board at the top-left of surface."""
+    """Draw the whole board at the top-left of surface.
+
+    under_actors (e.g. the debug overlays) is drawn after the map and cones but before the
+    actors, so guards and the player always stay visible on top.
+    """
     cfg = state.cfg
     surface.blit(static_layer(state.grid, cfg, sprites), (0, 0))
     if not state.player.has_treasure:
@@ -54,6 +64,8 @@ def draw_board(
     if not debug:
         _draw_fog(surface, state, view)
     _draw_sensing(surface, state)
+    if under_actors is not None:
+        under_actors(surface)
     for cam in state.cameras:
         if debug or cam.wall in view:
             _draw_camera(surface, cam, cfg, sprites)

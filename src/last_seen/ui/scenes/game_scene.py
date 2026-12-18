@@ -71,9 +71,8 @@ class GameScene:
 
     def draw(self, surface: pygame.Surface) -> None:
         surface.fill(self.app.cfg.COLORS["background"])
-        draw_board(surface, self.state, self.app.sprites, debug=self.debug)
-        if self.debug:
-            draw_debug(surface, self.state)
+        overlay = (lambda s: draw_debug(s, self.state)) if self.debug else None
+        draw_board(surface, self.state, self.app.sprites, debug=self.debug, under_actors=overlay)
         w, h = self.app.board_size
         panel = pygame.Rect(w, 0, surface.get_width() - w, h)
         draw_panel(surface, panel, self.state, debug=self.debug, elapsed_s=self.elapsed)

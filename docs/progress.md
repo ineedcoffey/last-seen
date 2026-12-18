@@ -18,6 +18,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 12: complete — `App` (scene stack, `frame()` for headless tests), menu, game scene, board drawing with fog, cones, sensing glows, wall-edge cameras, win/lose box.
 - Task 13: complete — debug overlays (expansion order gradient, belief with added/removed marks, guard paths and targets), info panel with event log, guard table, belief counts and legend.
 - Task 14: complete — `LabSession` (same step generators as the game, frontier/explored/current, honest `time_ms` on finish, belief sandbox) and the Lab scene (search + belief modes, panel with g/h/f, legend).
+- Task 15: complete — experiment (300 pairs, seed 465): A* 44.9 nodes, Greedy 39.2 (39% suboptimal, +8.9%), BFS 294.5; 4 charts, results.csv, summary.md; 7 screenshots in docs/figures/screens/.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
@@ -37,3 +38,6 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - "No hiding spot on a guard route" is tested as: no H tile lies on any guard's patrol loop.
 - Kenney's site answers automated downloads with 403 Forbidden. Task 11 code (`SpriteBank` + shape fallback) is done; the sprite files will be added once Baran downloads the pack into `assets/vendor/`. The UI is built against the shape fallback meanwhile.
 - `ui/text.py` added (font cache + `draw_text`), shared by all scenes; not in the file list of section 7 but keeps drawing code small.
+- Screenshots are real game positions: a small beam search over player actions finds a chase, a belief search and a camera alarm; play/win frames replay the solver's solution. Nothing is staged by editing the state.
+- Debug overlays are drawn under the actors (`draw_board(..., under_actors=...)`), so the player and guards stay visible in debug mode.
+- Chart palette (A* blue `#257de0`, Greedy orange `#f47230`, BFS aqua `#00b894`) passed the colour-blind validator; bars carry value labels because two colours are below 3:1 contrast on white.
