@@ -1,0 +1,9 @@
+from last_seen.config import DEFAULT
+
+
+def test_default_config_values():
+    assert (DEFAULT.GUARD_FOV_DEG, DEFAULT.GUARD_RANGE) == (90, 5)
+    assert (DEFAULT.CAMERA_FOV_DEG, DEFAULT.CAMERA_RANGE, DEFAULT.PLAYER_RANGE) == (60, 6, 6)
+    assert (DEFAULT.WALK_SPEED, DEFAULT.RUN_SPEED, DEFAULT.SEARCH_TURNS) == (1, 2, 15)
+    assert (DEFAULT.SENSE_MARGIN, DEFAULT.ALARM_RESPONDERS) == (1, 2)
+    assert DEFAULT.CHASE_ALGORITHM == "astar"

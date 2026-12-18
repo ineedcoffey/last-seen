@@ -1,0 +1,13 @@
+# Progress
+
+One line per finished task (build guide, Part 2). Decisions not covered by the design are noted below.
+
+## Tasks
+- Task 0: complete — project skeleton (uv, Python 3.15, pygame-ce 2.5.8, matplotlib, pytest, ruff), `Config`.
+
+## Decisions
+- Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
+- uv installed with Homebrew (approved by Baran).
+- Ruff rules: E, F, W, I, B, UP, SIM (line length 100).
+- `.superpowers/` added to `.gitignore` (agent scratch folder).
+- ruff excludes `docs/` (newer ruff formats Python blocks inside Markdown; the build guide must stay unchanged).
