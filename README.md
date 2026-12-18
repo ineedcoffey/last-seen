@@ -37,6 +37,7 @@ The map is a 40 × 25 grid. Each key press is one turn: you act, then the guards
 | L | Algorithm Lab |
 | R | restart |
 | Esc | back to the menu |
+| F11 or Cmd+F / Ctrl+F | fullscreen on/off (you can also resize the window) |
 
 - Walk onto `$` to take the treasure; walk onto the exit with it to win.
 - A guard that walks onto your tile catches you. Standing next to a guard is safe.

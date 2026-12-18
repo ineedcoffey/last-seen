@@ -22,6 +22,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 16: README and `scripts/make_submission.sh` done; zip contents tested. GitHub repo: waiting for Baran's OK (asked together with the sprite download, after the study guide).
 - Task 17: complete — docs/STUDY_GUIDE.md (Turkish, 19 sections, 48 TR + 24 EN Q&A, slide numbers from the lecture PDFs, real experiment numbers, tested demo key sequences).
 - Task 18: complete — fresh clone: uv sync, 162 tests, ruff clean; solver 118 turns; dist/LastSeen_SENG465_source.zip (107 files, includes STUDY_GUIDE and figures). Tagged v1.0.0. Still open: GitHub push (needs Baran's OK), Kenney sprites (download blocked for scripts), manual play check by Baran, poster.
+- Extra: fullscreen — scaled window (pygame.SCALED | RESIZABLE), F11 or Cmd/Ctrl+F toggles fullscreen; drawing size and mouse mapping unchanged.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.

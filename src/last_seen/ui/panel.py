@@ -59,7 +59,7 @@ def panel_rows(state: GameState, *, debug: bool, elapsed_s: float = 0.0) -> list
         Row("Controls", accent, 24, gap=8),
         Row("Arrows/WASD move   Space wait", dim, 20),
         Row("Tab debug   G chase algorithm   L lab", dim, 20),
-        Row("R restart   Esc menu", dim, 20),
+        Row("R restart   Esc menu   F11 fullscreen", dim, 20),
     ]
     return rows
 

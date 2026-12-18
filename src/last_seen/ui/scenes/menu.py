@@ -92,7 +92,10 @@ class MenuScene:
             self._item_rects.append(
                 draw_text(surface, text, (cx, 320 + index * 60), 44, color, center=True)
             )
-        hint = "Up/Down: choose   Enter: select   Left/Right: change algorithm   Esc: quit"
+        hint = (
+            "Up/Down: choose   Enter: select   Left/Right: change algorithm"
+            "   F11: fullscreen   Esc: quit"
+        )
         draw_text(
             surface, hint, (cx, surface.get_height() - 60), 26, colors["panel_dim"], center=True
         )

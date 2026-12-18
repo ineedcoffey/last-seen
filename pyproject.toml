@@ -35,3 +35,5 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# headless SDL (dummy driver) has no GPU renderer for SCALED windows; harmless in tests
+filterwarnings = ["ignore:no fast renderer available"]

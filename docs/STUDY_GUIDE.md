@@ -316,7 +316,7 @@ Hızlar: `PATROL` ve `RETURN` 1, `CHASE` ve `SEARCH` 2 kare/tur. Algoritmalar: `
 - Çözücüyü çalıştırır, en kısa rota ve çözüm uzunluğunu, oranı ve eylem dizisini yazdırır.
 
 ### `ui/` dosyaları
-- `app.py`: `App` pencereyi açar, sahne yığını (scene stack) tutar. `frame(events, dt)` bir kare işler. Testler bunu pencere olmadan çağırır. `run()` ana döngü.
+- `app.py`: `App` pencereyi açar, sahne yığını (scene stack) tutar. Pencere `SCALED` modunda: oyun hep 1440 × 700 çizilir, SDL bunu büyütülmüş pencereye ya da tam ekrana orantılı ölçekler ve fare koordinatlarını da çevirir. F11 veya Cmd+F / Ctrl+F tam ekranı açıp kapatır. `frame(events, dt)` bir kare işler. Testler bunu pencere olmadan çağırır. `run()` ana döngü.
 - `scenes/menu.py`: Start game, Chase algorithm, Algorithm Lab, Quit.
 - `scenes/game_scene.py`: `KEYMAP` (tuş → `Action`), Tab/G/L/R/Esc. Hamle sadece `state.step()` ile yapılır, geçersiz hamle `False` döner ve hiçbir şey olmaz.
 - `scenes/lab_scene.py`: Lab'ın girişi ve çizimi. Mantık `LabSession`'da.

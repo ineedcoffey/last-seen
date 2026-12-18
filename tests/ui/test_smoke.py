@@ -136,3 +136,22 @@ def test_lab_scene_smoke():
     assert app.scene.lab.belief is not None
     app.frame([key(pygame.K_ESCAPE)], DT)
     assert isinstance(app.scene, MenuScene)
+
+
+def test_f11_toggles_fullscreen_and_back():
+    app = App()
+    assert not app.fullscreen
+    app.frame([key(pygame.K_F11)], DT)
+    assert app.fullscreen
+    app.frame([key(pygame.K_F11)], DT)
+    assert not app.fullscreen
+    assert app.screen.get_size() == (40 * 28 + 320, 25 * 28)  # drawing size never changes
+
+
+def test_cmd_f_toggles_fullscreen_but_plain_f_reaches_the_scene():
+    app = App()
+    cmd_f = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_f, mod=pygame.KMOD_META, unicode="")
+    app.frame([cmd_f], DT)
+    assert app.fullscreen
+    app.frame([key(pygame.K_f)], DT)  # plain F belongs to the scenes (lab: rotate observer)
+    assert app.fullscreen
