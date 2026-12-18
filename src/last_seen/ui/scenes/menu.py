@@ -63,7 +63,10 @@ class MenuScene:
             self.app.quit()
 
     def open_lab(self) -> None:
-        """The Algorithm Lab is added in Task 14."""
+        """Open the Algorithm Lab on the same map."""
+        from last_seen.ui.scenes.lab_scene import LabScene
+
+        self.app.push(LabScene(self.app))
 
     def update(self, dt: float) -> None:
         pass

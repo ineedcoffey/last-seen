@@ -101,11 +101,17 @@ def _debug_rows(state: GameState) -> list[Row]:
 def draw_panel(
     surface: pygame.Surface, rect: pygame.Rect, state: GameState, *, debug: bool, elapsed_s: float
 ) -> None:
-    """Render the panel rows inside rect."""
-    surface.fill(state.cfg.COLORS["panel_bg"], rect)
+    """Render the game's panel inside rect."""
+    rows = panel_rows(state, debug=debug, elapsed_s=elapsed_s)
+    draw_rows(surface, rect, rows, state.cfg.COLORS["panel_bg"])
+
+
+def draw_rows(surface: pygame.Surface, rect: pygame.Rect, rows: list[Row], background: RGB) -> None:
+    """Draw panel rows top to bottom; a swatch is a small colour box before the text."""
+    surface.fill(background, rect)
     x = rect.x + 14
     y = rect.y + 12
-    for row in panel_rows(state, debug=debug, elapsed_s=elapsed_s):
+    for row in rows:
         y += row.gap
         tx = x
         if row.swatch is not None:

@@ -93,3 +93,46 @@ def test_board_renders_non_blank():
             for y in range(0, surf.get_height(), 7)
         }
         assert len(colors) >= 5
+
+
+def click(pos, button=1):
+    return pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=pos, button=button)
+
+
+def test_lab_scene_smoke():
+    from last_seen.ui.scenes.lab_scene import LabScene
+
+    app = App()
+    app.frame([key(pygame.K_l)], DT)
+    assert isinstance(app.scene, LabScene)
+    ts = DEFAULT.TILE_SIZE
+    events = [click((1 * ts + 5, 12 * ts + 5)), click((26 * ts + 5, 6 * ts + 5), button=3)]
+    events += [
+        key(k)
+        for k in (
+            pygame.K_SPACE,
+            pygame.K_SPACE,
+            pygame.K_n,
+            pygame.K_2,
+            pygame.K_SPACE,
+            pygame.K_RETURN,
+            pygame.K_3,
+            pygame.K_RETURN,
+        )
+    ]
+    for event in events:
+        app.frame([event], DT)
+    assert app.scene.lab.algorithm == "bfs" and app.scene.lab.result is not None
+    for event in [
+        key(pygame.K_b),
+        click((5 * ts + 5, 12 * ts + 5)),
+        click((8 * ts + 5, 12 * ts + 5), button=3),
+        key(pygame.K_f),
+        key(pygame.K_p),
+        key(pygame.K_u),
+        key(pygame.K_r),
+    ]:
+        app.frame([event], DT)
+    assert app.scene.lab.belief is not None
+    app.frame([key(pygame.K_ESCAPE)], DT)
+    assert isinstance(app.scene, MenuScene)

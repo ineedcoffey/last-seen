@@ -17,6 +17,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 11: code complete — `SpriteBank` (scaled, rotated copies cached, missing sprite → None → shapes). Sprite files pending (see Decisions).
 - Task 12: complete — `App` (scene stack, `frame()` for headless tests), menu, game scene, board drawing with fog, cones, sensing glows, wall-edge cameras, win/lose box.
 - Task 13: complete — debug overlays (expansion order gradient, belief with added/removed marks, guard paths and targets), info panel with event log, guard table, belief counts and legend.
+- Task 14: complete — `LabSession` (same step generators as the game, frontier/explored/current, honest `time_ms` on finish, belief sandbox) and the Lab scene (search + belief modes, panel with g/h/f, legend).
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.

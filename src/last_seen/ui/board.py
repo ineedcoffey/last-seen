@@ -46,7 +46,7 @@ def draw_board(
 ) -> None:
     """Draw the whole board at the top-left of surface."""
     cfg = state.cfg
-    surface.blit(_static_layer(state.grid, cfg, sprites), (0, 0))
+    surface.blit(static_layer(state.grid, cfg, sprites), (0, 0))
     if not state.player.has_treasure:
         _draw_treasure(surface, state.level.treasure, cfg, sprites)
     view = state.player_view()
@@ -65,7 +65,7 @@ def draw_board(
         _draw_message(surface, state)
 
 
-def _static_layer(grid: Grid, cfg: Config, sprites: SpriteBank) -> pygame.Surface:
+def static_layer(grid: Grid, cfg: Config, sprites: SpriteBank) -> pygame.Surface:
     """Walls, floor, hiding spots and the exit never change: draw them once and cache."""
     key = (id(grid), cfg.TILE_SIZE, id(sprites))
     if key in _static_cache:
