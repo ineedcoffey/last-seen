@@ -1,0 +1,14 @@
+; A corridor (row 5) crossed by a guard patrolling a vertical corridor (x = 6).
+; Walking straight to the treasure meets the guard at the crossing: the player must wait.
+[grid]
+#############
+######.######
+######.######
+######.######
+######.######
+#P.........$#
+######.######
+######.######
+#############
+[guards]
+g1 = 6,1 6,7

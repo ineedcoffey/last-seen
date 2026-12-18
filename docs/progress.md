@@ -12,6 +12,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 6: complete — `Player`, `Guard`, `Camera` data classes; camera sweep, clamped aim (0/360 wrap), view from the eye tile.
 - Task 7: complete — `nearest_guards` (one BFS, walking distance, ties by id), `choose_search_target` (BFS to belief), `plan_path`, `next_patrol_tile`.
 - Task 8: complete — `GameState` with the exact 13-phase turn order, perceive, hiding, alarm, guard states, sensing, ghost mode; core proven pygame-free.
+- Task 9: complete — timeline from a ghost GameState, BFS solver over (turn, pos, treasure, hidden), naive-route check, `tools.solve` CLI; replay of the solution wins in the real engine.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
@@ -25,3 +26,5 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - End of turn: belief and last-seen are dropped only if no guard is in CHASE/SEARCH, none is responding, and the player is not seen right now (otherwise a camera sighting at step 10 would be forgotten before responders act).
 - A searching guard whose team-mate sees the player heads for that position (the belief is `None` while someone sees the player).
 - Event "gN spotted the player" is written when the guard starts chasing (so it is never lost between turns).
+- `MAIN_MAP`, `ROOT` and `SPRITES_DIR` paths were added to `config.py` in Task 9 (the solver CLI needs the default map path).
+- Solver: reaching the exit with the treasure counts as a win before the visibility check, exactly like turn phase 4 of the engine.

@@ -1,0 +1,7 @@
+; A fixed camera stares at the only doorway (its eye tile is always visible): unsolvable.
+[grid]
+#########
+#P.....$#
+#########
+[cameras]
+c1 = wall:4,0 facing:S sweep:0..0 step:10

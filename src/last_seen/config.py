@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 RGB = tuple[int, int, int]
+
+# Repository root (src/last_seen/config.py -> three levels up) and the main map.
+ROOT = Path(__file__).resolve().parents[2]
+MAIN_MAP = ROOT / "assets" / "maps" / "main.txt"
+SPRITES_DIR = ROOT / "assets" / "sprites"
 
 
 def _default_colors() -> dict[str, RGB]:
