@@ -17,14 +17,14 @@ def _default_colors() -> dict[str, RGB]:
     """Every UI colour. Kept here so the look can be changed without touching drawing code."""
     return {
         "background": (18, 20, 24),
-        "floor": (196, 190, 178),
+        "floor": (218, 210, 194),
         "wall": (58, 62, 70),
         "hide": (120, 92, 60),
         "exit": (70, 160, 90),
         "treasure": (235, 190, 40),
         "start": (150, 150, 170),
         "player": (60, 130, 230),
-        "fog": (215, 215, 215),
+        "fog": (168, 170, 178),
         "guard_cone": (230, 60, 50),
         "camera_cone": (240, 210, 40),
         "camera": (40, 40, 40),
@@ -44,6 +44,16 @@ def _default_colors() -> dict[str, RGB]:
         "win": (80, 200, 110),
         "lose": (230, 70, 60),
     }
+
+
+# Outline colour per guard (by index), reused for its path line and panel row.
+GUARD_COLORS: tuple[RGB, ...] = (
+    (230, 80, 70),
+    (80, 170, 240),
+    (170, 110, 230),
+    (240, 150, 50),
+    (60, 190, 120),
+)
 
 
 @dataclass(frozen=True)

@@ -15,6 +15,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 9: complete — timeline from a ghost GameState, BFS solver over (turn, pos, treasure, hidden), naive-route check, `tools.solve` CLI; replay of the solution wins in the real engine.
 - Task 10: complete — main 40x25 map (7 offices + vault with 2 doors, 5 guards, 4 cameras, 8 hiding spots); solver: 118 turns (2 waits) vs shortest route 50 (ratio 2.36); naive route unsafe.
 - Task 11: code complete — `SpriteBank` (scaled, rotated copies cached, missing sprite → None → shapes). Sprite files pending (see Decisions).
+- Task 12: complete — `App` (scene stack, `frame()` for headless tests), menu, game scene, board drawing with fog, cones, sensing glows, wall-edge cameras, win/lose box.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
@@ -33,3 +34,4 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Main map: corridors are 2 tiles wide. A camera's eye tile is always visible, so a camera in a 1-wide corridor would close that corridor for good; 2-wide corridors keep a lane past every camera.
 - "No hiding spot on a guard route" is tested as: no H tile lies on any guard's patrol loop.
 - Kenney's site answers automated downloads with 403 Forbidden. Task 11 code (`SpriteBank` + shape fallback) is done; the sprite files will be added once Baran downloads the pack into `assets/vendor/`. The UI is built against the shape fallback meanwhile.
+- `ui/text.py` added (font cache + `draw_text`), shared by all scenes; not in the file list of section 7 but keeps drawing code small.

@@ -2,8 +2,10 @@
 
 
 def main() -> None:
-    """Start the game."""
-    print("Last Seen")
+    """Open the game window."""
+    from last_seen.ui.app import App
+
+    App().run()
 
 
 if __name__ == "__main__":
