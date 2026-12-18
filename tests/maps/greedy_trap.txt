@@ -1,0 +1,12 @@
+; Greedy Best-First is lured into the lower corridor because it starts by heading straight
+; at the treasure ($). The upper corridor first moves away (higher h) but is shorter.
+; A*: 16 steps (upper). Greedy: 18 steps (lower).
+[grid]
+###############
+#.............#
+#.###########.#
+#P..........#$#
+###########.#.#
+###########.#.#
+###########...#
+###############

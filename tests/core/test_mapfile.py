@@ -92,3 +92,9 @@ def test_errors_have_line_numbers(text):
 def test_error_points_to_the_right_line():
     with pytest.raises(MapFormatError, match="line 7"):
         level_from(GOOD_GRID + "[guards]\ng1 = 2,2 3,2\n")
+
+
+def test_unconnected_waypoints_raise_map_error():
+    text = "[grid]\n########\n#P.H.$.#\n########\n[guards]\ng1 = 1,1 5,1\n"
+    with pytest.raises(MapFormatError, match="line 6"):
+        level_from(text)

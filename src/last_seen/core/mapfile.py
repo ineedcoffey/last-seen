@@ -9,7 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from last_seen.core.grid import DIRS, Grid, Pos, Tile
+from last_seen.core.grid import DIRS, Grid, Pos, Tile, guard_neighbors
+from last_seen.core.search import route_loop
 
 
 class MapFormatError(ValueError):
@@ -81,6 +82,8 @@ def parse_level(text: str, name: str = "level") -> Level:
     seen_ids: set[str] = set()
     guards = tuple(_parse_guard(ln, s, grid, seen_ids) for ln, s in sections.get("guards", []))
     cameras = tuple(_parse_camera(ln, s, grid, seen_ids) for ln, s in sections.get("cameras", []))
+    for spec, (number, _) in zip(guards, sections.get("guards", []), strict=True):
+        _check_route_connected(number, spec, grid)
     return Level(name, grid, start, treasure, exit_, guards, cameras)
 
 
@@ -223,3 +226,11 @@ def _parse_camera(number: int, line: str, grid: Grid, seen_ids: set[str]) -> Cam
     if fov is not None and not 0 < fov <= 180:
         raise MapFormatError(number, "fov must lie within 1..180")
     return spec
+
+
+def _check_route_connected(number: int, spec: GuardSpec, grid: Grid) -> None:
+    """Consecutive waypoints (and last -> first) must be connected for guards (no hiding tiles)."""
+    try:
+        route_loop(guard_neighbors(grid), spec.route)
+    except ValueError as err:
+        raise MapFormatError(number, f"guard {spec.id}: {err}") from None
