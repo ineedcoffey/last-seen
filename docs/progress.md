@@ -4,6 +4,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 
 ## Tasks
 - Task 0: complete — project skeleton (uv, Python 3.15, pygame-ce 2.5.8, matplotlib, pytest, ruff), `Config`.
+- Task 1: complete — `Grid`, `Tile`, N/E/S/W neighbours, player/guard neighbour functions, Manhattan/Euclid.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
