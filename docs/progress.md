@@ -11,6 +11,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 5: complete — `BeliefState` with PREDICT/UPDATE and per-turn added/removed markers; invariant tested on a 300-turn random walk.
 - Task 6: complete — `Player`, `Guard`, `Camera` data classes; camera sweep, clamped aim (0/360 wrap), view from the eye tile.
 - Task 7: complete — `nearest_guards` (one BFS, walking distance, ties by id), `choose_search_target` (BFS to belief), `plan_path`, `next_patrol_tile`.
+- Task 8: complete — `GameState` with the exact 13-phase turn order, perceive, hiding, alarm, guard states, sensing, ghost mode; core proven pygame-free.
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
@@ -18,3 +19,9 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Ruff rules: E, F, W, I, B, UP, SIM (line length 100).
 - `.superpowers/` added to `.gitignore` (agent scratch folder).
 - ruff excludes `docs/` (newer ruff formats Python blocks inside Markdown; the build guide must stay unchanged).
+- Alarm "ties by guard id" = guards at the same walking distance are ordered by id (the BFS reaches tiles at the same depth in N/E/S/W order, not id order).
+- Belief start: if the player moved after the last sighting (lost in perceive step 6), the new belief `{last_seen}` gets one PREDICT right away. Without it the step-6 UPDATE would remove `last_seen` and the belief would be empty even though the player is just one tile away (this keeps the invariant of section 3.9).
+- Alarm responders that are still in PATROL when the camera loses the player go straight to SEARCH ("go to the last-seen position and search", section 3.8); the belief also starts at that moment.
+- End of turn: belief and last-seen are dropped only if no guard is in CHASE/SEARCH, none is responding, and the player is not seen right now (otherwise a camera sighting at step 10 would be forgotten before responders act).
+- A searching guard whose team-mate sees the player heads for that position (the belief is `None` while someone sees the player).
+- Event "gN spotted the player" is written when the guard starts chasing (so it is never lost between turns).
