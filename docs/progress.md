@@ -20,6 +20,7 @@ One line per finished task (build guide, Part 2). Decisions not covered by the d
 - Task 14: complete — `LabSession` (same step generators as the game, frontier/explored/current, honest `time_ms` on finish, belief sandbox) and the Lab scene (search + belief modes, panel with g/h/f, legend).
 - Task 15: complete — experiment (300 pairs, seed 465): A* 44.9 nodes, Greedy 39.2 (39% suboptimal, +8.9%), BFS 294.5; 4 charts, results.csv, summary.md; 7 screenshots in docs/figures/screens/.
 - Task 16: README and `scripts/make_submission.sh` done; zip contents tested. GitHub repo: waiting for Baran's OK (asked together with the sprite download, after the study guide).
+- Task 17: complete — docs/STUDY_GUIDE.md (Turkish, 19 sections, 48 TR + 24 EN Q&A, slide numbers from the lecture PDFs, real experiment numbers, tested demo key sequences).
 
 ## Decisions
 - Python 3.15: newest version with pygame-ce 2.5.8 macOS wheels (universal2, includes arm64) and matplotlib arm64 wheels.
