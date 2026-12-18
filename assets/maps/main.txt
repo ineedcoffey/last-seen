@@ -1,0 +1,46 @@
+; Last Seen - main map (40 x 25): an office building with a vault.
+; The thief enters at the west end of the central corridor (P), steals the treasure ($)
+; from the vault (top middle) and escapes through the east exit (E).
+; Corridors are 2 tiles wide. Rooms: 7 offices with desks + the vault (2 doors: south, east).
+; Hiding spots (H) are in the offices; (23,9) inside the vault and (27,16) below its door.
+[grid]
+########################################
+#......................................#
+#......................................#
+##########..####.###..########..########
+#........#..#......#..#......#..#......#
+#........#..#....H.#..#......#..#.##.H.#
+#..####..#..#......#..#...$.....#......#
+#...........#.###..#..#......#.........#
+#........#..#......#..#......#..#......#
+#.H......#..#......#..#H.....#..#......#
+#........#..#......#..#......#..#......#
+#####.####..###.####..####.###..####.###
+#P.....................................#
+#.....................................E#
+#####.####..####.###..##.#####..####.###
+#........#..#......#..#......#..#......#
+#.H......#..#......#..#....H.#..#......#
+#........#..#.####.#..#......#..#......#
+#..####..#..#......#..#......#..#.####.#
+#.......................####.#.........#
+#........#..#......#..#......#..#......#
+#..####..#..#......#..#......#..#......#
+#........#..#.H....#..#......#..#....H.#
+#........#..#......#..#......#..#......#
+########################################
+
+[guards]
+; id = waypoints (x,y); the loop returns to the first one
+g1 = 12,12 30,12      ; central corridor, between the west offices and the vault door
+g2 = 24,5 24,9        ; vault guard, west side of the vault
+g3 = 10,1 31,1        ; north corridor
+g4 = 33,7 38,7        ; east office (the room next to the vault's east door)
+g5 = 11,14 11,22      ; west vertical corridor, south half
+
+[cameras]
+; id = wall:x,y facing:N|E|S|W sweep:min..max step:deg [fov:deg]
+c1 = wall:27,11 facing:S sweep:-50..50 step:25   ; central corridor in front of the vault door
+c2 = wall:11,0 facing:S sweep:-30..30 step:15    ; north-west junction, looks down the west corridor
+c3 = wall:34,11 facing:S sweep:-60..60 step:30   ; central corridor near the exit
+c4 = wall:32,5 facing:W sweep:-30..30 step:15    ; east corridor and the vault's east door
