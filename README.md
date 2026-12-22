@@ -10,6 +10,9 @@ algorithm can be watched on screen.
 
 **Team:** Senanur Çinkil · Berkay Bostan · Ali Baran Gündoğan
 
+**Poster:** [`docs/poster/LastSeen_SENG465_Poster.pdf`](docs/poster/LastSeen_SENG465_Poster.pdf) ·
+**Study guide (Turkish):** [`docs/STUDY_GUIDE.md`](docs/STUDY_GUIDE.md)
+
 ## Requirements
 
 - macOS, Linux or Windows
@@ -146,19 +149,28 @@ src/last_seen/
   ui/                  pygame-ce: app.py board.py overlays.py panel.py assets.py text.py
     scenes/            menu.py game_scene.py lab_scene.py
 assets/maps/main.txt   the 40 x 25 map
-docs/                  build guide, progress log, study guide, figures
+docs/                  build guide, progress log, study guide, figures, poster/
 scripts/make_submission.sh   tests + lint, then the source zip in dist/
 tests/                 core/ and ui/ tests, small test maps
 ```
 
 ## Submission
 
+What we submit to WebOnline ("Final Source Code and Poster", due 29 December 2026, 23:55):
+
+- **Source code:** `dist/LastSeen_SENG465_source.zip`, a `git archive` of the final tagged commit.
+  `scripts/make_submission.sh` runs the tests and the linter first, then builds it.
+- **Poster:** `docs/poster/LastSeen_SENG465_Poster.pdf`, made from the instructor's A0 template
+  (the editable `.pptx` is next to it). Every number on it comes from `docs/figures/`.
+
 ```bash
-scripts/make_submission.sh     # -> dist/LastSeen_SENG465_source.zip (git archive of HEAD)
+scripts/make_submission.sh     # -> dist/LastSeen_SENG465_source.zip
 ```
 
 ## Credits
 
-- Sprites (when present in `assets/sprites/`): Kenney, "Top-down Shooter",
-  https://kenney.nl/assets/top-down-shooter — CC0. Without them the game draws shapes.
+- Art: the game draws every tile and character with simple shapes. `ui/assets.py`
+  (`SpriteBank`) can also load Kenney's CC0 "Top-down Shooter" sprites
+  (https://kenney.nl/assets/top-down-shooter) from `assets/sprites/`; the submitted version
+  does not include them.
 - Course slides: Dr. Bilgin Avenoğlu, SENG 465.

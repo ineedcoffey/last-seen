@@ -60,7 +60,7 @@
 ```bash
 uv sync                                   # Python 3.15 + paketler (.venv)
 uv run last-seen                          # oyunu aç
-uv run pytest -q                          # bütün testler (162 test, ~2 saniye)
+uv run pytest -q                          # bütün testler (164 test, ~2 saniye)
 uv run ruff check .                       # kod stili kontrolü
 uv run python -m last_seen.tools.solve    # çözücü: haritanın çözümünü yazdırır
 uv run python -m last_seen.experiments.compare   # deney + grafikler
@@ -142,13 +142,13 @@ src/last_seen/
     scenes/ menu.py game_scene.py lab_scene.py
 assets/maps/main.txt       40 × 25 ana harita
 tests/                     core/ ve ui/ testleri, küçük test haritaları
-docs/                      build-guide, progress, bu rehber, figures/
+docs/                      build-guide, progress, bu rehber, figures/, poster/ (teslim edilen poster)
 scripts/make_submission.sh teslim zip'i
 ```
 
 ### Neden iki katman? Neden `core` Pygame kullanmıyor?
 - `core` sadece saf Python. Pencere açmadan çalışır.
-- **Test edilebilirlik:** bir kuralı test etmek için pencere gerekmez. 162 test 2 saniyede biter.
+- **Test edilebilirlik:** bir kuralı test etmek için pencere gerekmez. 164 test 2 saniyede biter.
 - **Ölçülebilirlik:** deneyler (`compare.py`) ve çözücü (`solver.py`) aynı oyun motorunu kullanır.
 - **Doğruluk:** oyunu çizen kod kuralları değiştiremez. UI durumu sadece `GameState.step()`, `set_chase_algorithm()` ve `LabSession` metotlarıyla değiştirir.
 - Bir test (`test_core_is_pygame_free`) bunu zorunlu kılar: bütün `core` modüllerini ayrı bir süreçte içe aktarır ve `"pygame" not in sys.modules` olduğunu kontrol eder.
@@ -594,7 +594,7 @@ Ortalama süreler her çalıştırmada biraz değişir. Hepsi milisaniyenin alt�
 
 ## 14. Testler
 
-Çalıştırma: `uv run pytest -q` → **162 test**, ~2 saniye. UI testleri pencere açmadan (`SDL_VIDEODRIVER=dummy`) çalışır.
+Çalıştırma: `uv run pytest -q` → **164 test**, ~2 saniye. UI testleri pencere açmadan (`SDL_VIDEODRIVER=dummy`) çalışır.
 
 | Test dosyası | Ne kanıtlıyor |
 |---|---|
